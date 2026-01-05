@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Music Player</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: radial-gradient(circle at top, #1e1b4b, #020617);
+        color: #fff;
+        padding: 40px;
+      }
+
+      header {
+        max-width: 1100px;
+        margin: auto;
+        margin-bottom: 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      header h1 {
+        font-size: 32px;
+        margin: 0;
+      }
+
+      header input {
+        padding: 12px 16px;
+        border-radius: 30px;
+        border: none;
+        outline: none;
+        font-size: 15px;
+        width: 260px;
+      }
+
+      main {
+        max-width: 1100px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 30px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 16px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+      }
+
+      .card img {
+        width: 100%;
+        border-radius: 14px;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+      }
+
+      .info {
+        margin-top: 14px;
+      }
+
+      .info h3 {
+        margin: 0;
+        font-size: 16px;
+      }
+
+      .info p {
+        margin: 4px 0 10px;
+        font-size: 13px;
+        opacity: 0.7;
+      }
+
+      audio {
+        width: 100%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>🎧 Music Player</h1>
+      <input id="search" type="text" placeholder="Rechercher..." />
+    </header>
+
+    <main id="list"></main>
+
+    <script>
+      const searchInput = document.getElementById("search");
+      const list = document.getElementById("list");
+
+      const musics = [
+        {
+          title: "Lose Yourself",
+          artist: "Eminem",
+          cover:
+            "https://upload.wikimedia.org/wikipedia/en/8/8f/Lose_Yourself.jpg",
+          audio:
+            "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+        },
+        {
+          title: "Billie Jean",
+          artist: "Michael Jackson",
+          cover:
+            "https://upload.wikimedia.org/wikipedia/en/2/22/Billie_Jean_cover.jpg",
+          audio:
+            "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+        },
+        {
+          title: "Blinding Lights",
+          artist: "The Weeknd",
+          cover:
+            "https://upload.wikimedia.org/wikipedia/en/e/e6/The_Weeknd_-_Blinding_Lights.png",
+          audio:
+            "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+        },
+        {
+          title: "Shape of You",
+          artist: "Ed Sheeran",
+          cover:
+            "https://upload.wikimedia.org/wikipedia/en/b/b4/Shape_of_You_%28Official_Single_Cover%29_by_Ed_Sheeran.png",
+          audio:
+            "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+        },
+      ];
+
+      function render(data) {
+        list.innerHTML = "";
+
+        data.forEach((music) => {
+          const card = document.createElement("div");
+          card.className = "card";
+
+          card.innerHTML = `
+          <img src="${music.cover}">
+          <div class="info">
+            <h3>${music.title}</h3>
+            <p>${music.artist}</p>
+            <audio controls src="${music.audio}"></audio>
+          </div>
+        `;
+
+          list.appendChild(card);
+        });
+      }
+
+      searchInput.addEventListener("input", () => {
+        const value = searchInput.value.toLowerCase();
+
+        const filtered = musics.filter(
+          (m) =>
+            m.title.toLowerCase().includes(value) ||
+            m.artist.toLowerCase().includes(value)
+        );
+
+        render(filtered);
+      });
+
+      render(musics);
+    </script>
+  </body>
+</html>
